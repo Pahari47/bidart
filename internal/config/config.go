@@ -11,6 +11,7 @@ import (
 type Config struct {
 	Port string
 	DatabaseURL string
+	DbName string
 }
 
 // LoadConfig function to load the configuration from the .env file
@@ -23,10 +24,11 @@ func LoadConfig() Config{
 	config := Config{
 		Port: os.Getenv("PORT"),
 		DatabaseURL: os.Getenv("DATABASE_URL"),
+		DbName: os.Getenv("DB_NAME"),
 	}
 
-	if config.Port == "" || config.DatabaseURL == "" {
-		log.Fatal("PORT or DATABASE_URL is not set")
+	if config.Port == "" || config.DatabaseURL == "" || config.DbName == "" {
+		log.Fatal("PORT or DATABASE_URL or DB_NAME is not set")
 	}
 
 	return config

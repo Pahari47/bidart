@@ -13,19 +13,16 @@ import (
 func main() {
 	cfg := config.LoadConfig()
 
-	db, err := database.ConnectDb(cfg.DatabaseURL)
+	client, err := database.ConnectDb(cfg.DatabaseURL)
 	if err != nil {
 		log.Fatal("Error connecting to database", err)
 	}
 
-	defer db.Close()
+	defer client.Disconnect(context.Background())
 
-	err = db.Ping(context.Background())
-	if err != nil {
-		log.Fatal("Error pinging database", err)
-	}
+	db := client.Database(cfg.DbName)
 
-	log.Println("Connected to database")
+	log.Println("Connected to database:", db.Name())
 
 	r := router.SetupRouter()
 	log.Println("running server on port", cfg.Port)
