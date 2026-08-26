@@ -1,8 +1,13 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/pahari47/bidart/internal/config"
+)
 
 // entry point of the server
 func main() {
-	fmt.Println("main function")
+	cfg := config.LoadConfig()
+	fmt.Println("running server on port", cfg.Port)
 }
