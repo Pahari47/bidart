@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// SetupRouter function to setup the router
 func SetupRouter() *gin.Engine {
 	r := gin.Default()
 
