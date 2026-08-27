@@ -24,7 +24,7 @@ func main() {
 
 	log.Println("Connected to database:", db.Name())
 
-	r := router.SetupRouter()
+	r := router.SetupRouter(db)
 	log.Println("running server on port", cfg.Port)
 
 	r.Run(":" + cfg.Port)
