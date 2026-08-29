@@ -6,4 +6,5 @@ import (
 
 func registerRoutes(r *gin.Engine, h *Handlers) {
 	r.POST("/users", h.User.CreateUser)
+	r.POST("/arts", h.Art.CreateArt)
 }

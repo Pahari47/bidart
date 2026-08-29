@@ -6,6 +6,7 @@ import (
 
 	"github.com/pahari47/bidart/internal/models"
 	"github.com/pahari47/bidart/internal/repositories"
+	"github.com/pahari47/bidart/internal/utils"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
@@ -24,20 +25,24 @@ func NewUserService(repository *repositories.UserRepository) *UserService {
 type CreateUserInput struct {
 	Name string
 	Email string
-	PasswordHash string
+	Password string
 }
 
 // Create creates a new user and return the user for make it mongo collection to repository
 func (s *UserService) Create(ctx context.Context, input CreateUserInput) (*models.User, error) {
+	passwordHash, err := utils.HashPassword(input.Password)
+	if err != nil {
+		return nil, err
+	}
 	user := &models.User{
 		Id: bson.NewObjectID().Hex(),
 		Name: input.Name,
 		Email: input.Email,
-		PasswordHash: input.PasswordHash,
+		PasswordHash: passwordHash,
 		CreatedAt: time.Now(),
 	}
 
-	err := s.repository.Create(ctx, user)
+	err = s.repository.Create(ctx, user)
 	if err != nil {
 		return nil, err
 	}

@@ -13,6 +13,7 @@ import (
 // Handlers holds all HTTP handlers
 type Handlers struct {
 	User *handlers.UserHandler
+	Art *handlers.ArtHandler
 }
 
 // SetupRouter wires dependencies and registers routes
@@ -33,7 +34,11 @@ func wireHandlers(db *mongo.Database) *Handlers {
 	userRepo := repositories.NewUserRepository(db)
 	userService := services.NewUserService(userRepo)
 
+	artRepo := repositories.NewArtRepository(db)
+	artService := services.NewArtService(artRepo)
+
 	return &Handlers{
 		User: handlers.NewUserHandler(userService),
+		Art:  handlers.NewArtHandler(artService),
 	}
 }

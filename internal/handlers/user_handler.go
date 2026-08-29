@@ -42,7 +42,7 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 		services.CreateUserInput{
 			Name: req.Name,
 			Email: req.Email,
-			PasswordHash: req.Password,
+			Password: req.Password,
 		},
 	)
 
