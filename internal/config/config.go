@@ -12,6 +12,7 @@ type Config struct {
 	Port string
 	DatabaseURL string
 	DbName string
+	JwtSecret string
 }
 
 // LoadConfig function to load the configuration from the .env file
@@ -25,6 +26,7 @@ func LoadConfig() Config{
 		Port: os.Getenv("PORT"),
 		DatabaseURL: os.Getenv("DATABASE_URL"),
 		DbName: os.Getenv("DB_NAME"),
+		JwtSecret: os.Getenv("JWT_SECRET"),
 	}
 
 	if config.Port == "" || config.DatabaseURL == "" || config.DbName == "" {
