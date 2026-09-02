@@ -34,12 +34,12 @@ func (h *ArtHandler) CreateArt(c *gin.Context) {
 		return
 	}
 
-	// userId := c.MustGet("userId").(string) for prod
+	userId := c.MustGet("userId").(string)
 
 	art, err := h.artService.CreateArt(
 		c.Request.Context(),
 		services.CreateArtInput{
-			UserId: req.UserId,
+			UserId: userId,
 			Title: req.Title,
 			Description: req.Description,
 			ImageUrl: req.ImageUrl,
