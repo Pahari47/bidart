@@ -2,6 +2,7 @@ package router
 
 import (
 	"net/http"
+	"os"
 
 	"github.com/gin-gonic/gin"
 	"github.com/pahari47/bidart/internal/handlers"
@@ -32,7 +33,7 @@ func SetupRouter(db *mongo.Database) *gin.Engine {
 
 func wireHandlers(db *mongo.Database) *Handlers {
 	userRepo := repositories.NewUserRepository(db)
-	userService := services.NewUserService(userRepo)
+	userService := services.NewUserService(userRepo, os.Getenv("JWT_SECRET"))
 
 	artRepo := repositories.NewArtRepository(db)
 	artService := services.NewArtService(artRepo)

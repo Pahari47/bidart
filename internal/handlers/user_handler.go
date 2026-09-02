@@ -20,26 +20,31 @@ func NewUserHandler(service *services.UserService) *UserHandler {
 }
 
 // CreateUserRequest is the struct represent json that client allowed to send
-type CreateUserRequest struct {
+type SignUpRequest struct {
 	Name string `json:"name"`
 	Email string `json:"email"`
 	Password string `json:"password"`
 }
 
-// CreateUser is the handler for the http create user request
-func (h *UserHandler) CreateUser(c *gin.Context) {
-	var req CreateUserRequest
+type LoginRequest struct {
+	Email string `json:"email"`
+	Password string `json:"password"`
+}
 
-	if err := c.ShouldBindBodyWithJSON(&req); err != nil {
+// CreateUser is the handler for the http create user request
+func (h *UserHandler) SignUp(c *gin.Context) {
+	var req SignUpRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"error": "invalid request body",
 		})
 		return
 	}
 
-	user, err := h.service.Create(
+	user, err := h.service.SignUp(
 		c.Request.Context(),
-		services.CreateUserInput{
+		services.SignUpInput{
 			Name: req.Name,
 			Email: req.Email,
 			Password: req.Password,
@@ -48,10 +53,42 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
-			"error": "failed to create user",
+			"error": err.Error(),
 		})
 		return
 	}
 
-	c.JSON(http.StatusCreated, user)
+	c.JSON(http.StatusCreated, gin.H{
+		"user": user,
+	})
+}
+
+func (h *UserHandler) Login(c *gin.Context) {
+	var req LoginRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "invalid request body",
+		})
+		return
+	}
+
+	token, err := h.service.SignIn(
+		c.Request.Context(),
+		services.SignInInput{
+			Email: req.Email,
+			Password: req.Password,
+		},
+	)
+
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "invalid email or password",
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"token": token,
+	})
 }
