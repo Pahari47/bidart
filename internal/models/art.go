@@ -26,6 +26,6 @@ type Art struct {
 	UserId string `bson:"userId" json:"userId"`
 	Title string `bson:"title" json:"title"`
 	Description string `bson:"description" json:"description"`
-	ImageUrl string `bson:"imageUrl" json:"imageUrl"`
+	Key string `bson:"key" json:"key"`
 	CreatedAt time.Time `bson:"createdAt" json:"createdAt"`
 }

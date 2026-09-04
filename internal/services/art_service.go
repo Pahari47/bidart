@@ -22,7 +22,7 @@ type CreateArtInput struct {
 	UserId string
 	Title string
 	Description string
-	ImageUrl string
+	Key string
 }
 
 func (s *ArtService) CreateArt(ctx context.Context, input CreateArtInput) (*models.Art, error) {
@@ -31,7 +31,7 @@ func (s *ArtService) CreateArt(ctx context.Context, input CreateArtInput) (*mode
 		UserId: input.UserId,
 		Title: input.Title,
 		Description: input.Description,
-		ImageUrl: input.ImageUrl,
+		Key: input.Key,
 		CreatedAt: time.Now(),
 	}
 	err := s.artRepository.Create(ctx, art)
