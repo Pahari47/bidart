@@ -12,5 +12,6 @@ func registerRoutes(r *gin.Engine, h *Handlers) {
 	r.POST("/signin", h.User.Login)
 
 	auth := middleware.AuthMiddleware(os.Getenv("JWT_SECRET"))
-	r.POST("/arts", auth, h.Art.CreateArt)
+	r.POST("/art", auth, h.Art.CreateArt)
+	r.GET("/arts", h.Art.GetAllArts)
 }

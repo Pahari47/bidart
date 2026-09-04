@@ -50,9 +50,31 @@ func (r *R2Storage) CreateUploadURL(
 	result, err := presigner.PresignPutObject(
 		ctx,
 		&s3.PutObjectInput{
-			Bucket: aws.String(r.bucket),
-			Key: aws.String(key),
+			Bucket:      aws.String(r.bucket),
+			Key:         aws.String(key),
 			ContentType: aws.String(contentType),
+		},
+		s3.WithPresignExpires(15*time.Minute),
+	)
+
+	if err != nil {
+		return "", err
+	}
+
+	return result.URL, nil
+}
+
+func (r *R2Storage) CreateDownloadURL(
+	ctx context.Context,
+	key string,
+) (string, error) {
+	presigner := s3.NewPresignClient(r.client)
+
+	result, err := presigner.PresignGetObject(
+		ctx,
+		&s3.GetObjectInput{
+			Bucket: aws.String(r.bucket),
+			Key:    aws.String(key),
 		},
 		s3.WithPresignExpires(15*time.Minute),
 	)

@@ -40,3 +40,11 @@ func (s *ArtService) CreateArt(ctx context.Context, input CreateArtInput) (*mode
 	}
 	return art, nil
 }
+
+func (s *ArtService) GetAllArts(ctx context.Context) ([]*models.Art, error) {
+	arts, err := s.artRepository.GetAll(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return arts, nil
+}

@@ -82,3 +82,42 @@ func (h *ArtHandler) CreateArt(c *gin.Context) {
 	})
 
 }
+
+func (h *ArtHandler) GetAllArts(c *gin.Context) {
+	arts, err := h.artService.GetAllArts(c.Request.Context())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "failed to get all arts",
+		})
+		return
+	}
+
+	items := make([]gin.H, 0, len(arts))
+	for _, art := range arts {
+		item := gin.H{
+			"id":          art.Id,
+			"userId":      art.UserId,
+			"title":       art.Title,
+			"description": art.Description,
+			"key":         art.Key,
+			"createdAt":   art.CreatedAt,
+		}
+
+		if art.Key != "" {
+			imageURL, err := h.r2.CreateDownloadURL(c.Request.Context(), art.Key)
+			if err != nil {
+				c.JSON(http.StatusInternalServerError, gin.H{
+					"error": "failed to create image URL",
+				})
+				return
+			}
+			item["imageUrl"] = imageURL
+		}
+
+		items = append(items, item)
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"arts": items,
+	})
+}
