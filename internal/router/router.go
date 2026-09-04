@@ -6,6 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/pahari47/bidart/internal/handlers"
+	"github.com/pahari47/bidart/internal/middleware"
 	"github.com/pahari47/bidart/internal/repositories"
 	"github.com/pahari47/bidart/internal/services"
 	"go.mongodb.org/mongo-driver/v2/mongo"
@@ -20,6 +21,7 @@ type Handlers struct {
 // SetupRouter wires dependencies and registers routes
 func SetupRouter(db *mongo.Database) *gin.Engine {
 	r := gin.Default()
+	r.Use(middleware.CORS())
 
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"message": "OK"})
