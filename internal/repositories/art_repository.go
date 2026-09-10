@@ -6,6 +6,7 @@ import (
 	"github.com/pahari47/bidart/internal/models"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 type ArtRepository struct {
@@ -25,7 +26,8 @@ func (r *ArtRepository) Create(ctx context.Context, art *models.Art) error {
 }
 
 func (r *ArtRepository) GetAll(ctx context.Context) ([]*models.Art, error) {
-	cursor, err := r.collection.Find(ctx, bson.M{})
+	opts := options.Find().SetSort(bson.D{{Key: "bidRank", Value: -1}})
+	cursor, err := r.collection.Find(ctx, bson.M{}, opts)
 	if err != nil {
 		return nil, err
 	}

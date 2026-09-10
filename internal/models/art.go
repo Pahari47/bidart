@@ -27,5 +27,6 @@ type Art struct {
 	Title string `bson:"title" json:"title"`
 	Description string `bson:"description" json:"description"`
 	Key string `bson:"key" json:"key"`
+	BidRank *int `bson:"bidRank,omitempty" json:"bidRank,omitempty"`
 	CreatedAt time.Time `bson:"createdAt" json:"createdAt"`
 }
