@@ -39,3 +39,11 @@ func (s *BidService) CreateBid(ctx context.Context, input CreateBidInput) (*mode
 	}
 	return bid, nil
 }
+
+func (s *BidService) GetAllByArtId(ctx context.Context, artId string) ([]*models.Bid, error) {
+	bids, err := s.BidRepository.GetAllByArtId(ctx, artId)
+	if err != nil {
+		return nil, err
+	}
+	return bids, nil
+}

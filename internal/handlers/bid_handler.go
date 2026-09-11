@@ -54,3 +54,28 @@ func (h *BidHandler) CreateBid(c *gin.Context) {
 		"bid": bid,
 	})
 }
+
+func (h *BidHandler) GetAllByArtId(c *gin.Context) {
+	artId := c.Param("artId")
+	bids, err := h.bidService.GetAllByArtId(c.Request.Context(), artId)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "failed to get all bids by art id",
+		})
+		return
+	}
+	items := make([]gin.H, 0, len(bids))
+	for _, bid := range bids {
+		item := gin.H{
+			"id": bid.Id,
+			"userId": bid.UserId,
+			"amount": bid.Amount,
+			"createdAt": bid.CreatedAt,
+		}
+		items = append(items, item)
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"bids": items,
+	})
+}
