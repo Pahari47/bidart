@@ -8,6 +8,7 @@ import (
 	"github.com/pahari47/bidart/internal/services"
 	"github.com/pahari47/bidart/internal/storage"
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 type ArtHandler struct {
@@ -85,6 +86,49 @@ func (h *ArtHandler) CreateArt(c *gin.Context) {
 		"uploadUrl": uploadURL,
 	})
 
+}
+
+func (h *ArtHandler) GetArtById(c *gin.Context) {
+	artId := c.Param("artId")
+	art, err := h.artService.GetArtById(c.Request.Context(), artId)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			c.JSON(http.StatusNotFound, gin.H{
+				"error": "art not found",
+			})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "failed to get art by id",
+		})
+		return
+	}
+
+	item := gin.H{
+		"id": art.Id,
+		"userId": art.UserId,
+		"title": art.Title,
+		"description": art.Description,
+		"key": art.Key,
+		"bidRank": art.BidRank,
+		"price": art.Price,
+		"createdAt": art.CreatedAt,
+	}
+
+	if art.Key != "" {
+		imageURL, err := h.r2.CreateDownloadURL(c.Request.Context(), art.Key)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"error": "failed to create image URL",
+			})
+			return
+		}
+		item["imageUrl"] = imageURL
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"art": item,
+	})
 }
 
 func (h *ArtHandler) GetAllArts(c *gin.Context) {

@@ -25,6 +25,15 @@ func (r *ArtRepository) Create(ctx context.Context, art *models.Art) error {
 	return err
 }
 
+func (r *ArtRepository) GetById(ctx context.Context, id string) (*models.Art, error) {
+	var art models.Art
+	err := r.collection.FindOne(ctx, bson.M{"_id": id}).Decode(&art)
+	if err != nil {
+		return nil, err
+	}
+	return &art, nil
+}
+
 func (r *ArtRepository) GetAll(ctx context.Context) ([]*models.Art, error) {
 	opts := options.Find().SetSort(bson.D{{Key: "bidRank", Value: -1}})
 	cursor, err := r.collection.Find(ctx, bson.M{}, opts)
