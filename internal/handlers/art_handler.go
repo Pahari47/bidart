@@ -27,6 +27,7 @@ type CreateArtRequest struct {
 	Description string `json:"description"`
 	ContentType string `json:"contentType"`
 	BidRank *int `json:"bidRank,omitempty"`
+	Price *int `json:"price,omitempty"`
 }
 
 func (h *ArtHandler) CreateArt(c *gin.Context) {
@@ -68,6 +69,7 @@ func (h *ArtHandler) CreateArt(c *gin.Context) {
 			Description: req.Description,
 			Key: key,
 			BidRank: req.BidRank,
+			Price: req.Price,
 		},
 	)
 
@@ -103,6 +105,7 @@ func (h *ArtHandler) GetAllArts(c *gin.Context) {
 			"description": art.Description,
 			"key":         art.Key,
 			"bidRank":     art.BidRank,
+			"price":       art.Price,
 			"createdAt":   art.CreatedAt,
 		}
 

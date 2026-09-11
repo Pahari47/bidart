@@ -17,6 +17,7 @@ import (
 type Handlers struct {
 	User *handlers.UserHandler
 	Art *handlers.ArtHandler
+	Bid *handlers.BidHandler
 }
 
 // SetupRouter wires dependencies and registers routes
@@ -41,6 +42,9 @@ func wireHandlers(db *mongo.Database) *Handlers {
 	artRepo := repositories.NewArtRepository(db)
 	artService := services.NewArtService(artRepo)
 
+	bidRepo := repositories.NewBidRepository(db)
+	bidService := services.NewBidService(bidRepo)
+
 	return &Handlers{
 		User: handlers.NewUserHandler(userService),
 		Art:  handlers.NewArtHandler(artService, storage.NewR2Storage(
@@ -49,5 +53,6 @@ func wireHandlers(db *mongo.Database) *Handlers {
 			os.Getenv("R2_SECRET_ACCESS_KEY"),
 			os.Getenv("R2_BUCKET_NAME"),
 		)),
+		Bid: handlers.NewBidHandler(bidService),
 	}
 }

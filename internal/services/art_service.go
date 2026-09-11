@@ -23,6 +23,7 @@ type CreateArtInput struct {
 	Title string
 	Description string
 	BidRank *int
+	Price *int
 	Key string
 }
 
@@ -34,6 +35,7 @@ func (s *ArtService) CreateArt(ctx context.Context, input CreateArtInput) (*mode
 		Description: input.Description,
 		Key: input.Key,
 		BidRank: input.BidRank,
+		Price: input.Price,
 		CreatedAt: time.Now(),
 	}
 	err := s.artRepository.Create(ctx, art)
