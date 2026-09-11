@@ -26,8 +26,8 @@ func (r *BidRepository) Create(ctx context.Context, bid *models.Bid) error {
 }
 
 func (r *BidRepository) GetAllByArtId(ctx context.Context, artId string) ([]*models.Bid, error) {
-	opts := options.Find().SetSort(bson.D{{Key: "price", Value: -1}})
-	cursor, err := r.collection.Find(ctx, bson.M{}, opts)
+	opts := options.Find().SetSort(bson.D{{Key: "amount", Value: -1}})
+	cursor, err := r.collection.Find(ctx, bson.M{"artId": artId}, opts)
 	if err != nil {
 		return nil, err
 	}
