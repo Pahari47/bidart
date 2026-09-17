@@ -1,4 +1,4 @@
-FROM golang:1.25
+FROM golang:1.26 AS builder
 
 WORKDIR /app
 
@@ -8,7 +8,15 @@ RUN go mod download
 
 COPY . .
 
-RUN go build -o ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+    go build -o server ./cmd/server
+
+
+FROM alpine:3.22
+
+WORKDIR /app
+
+COPY --from=builder /app/server .
 
 EXPOSE 8080
 

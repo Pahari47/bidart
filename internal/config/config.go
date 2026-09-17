@@ -19,12 +19,10 @@ type Config struct {
 	R2Bucket string
 }
 
-// LoadConfig function to load the configuration from the .env file
-func LoadConfig() Config{
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Error loading .env file")
-	}
+// LoadConfig loads config from the environment.
+// Optionally loads a local .env file when present (dev); missing .env is fine in Docker/prod.
+func LoadConfig() Config {
+	_ = godotenv.Load()
 
 	config := Config{
 		Port: os.Getenv("PORT"),
